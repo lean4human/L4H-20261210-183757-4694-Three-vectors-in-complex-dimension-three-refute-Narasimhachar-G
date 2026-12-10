@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-183757-4694-Three-vectors-in-complex-dimension-three-refute-Narasimhachar-G",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $v_0=e_0$, $v_1=e_1$ and $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$, with the standard Hermitian inner product. There do not exist three $3\\times3$ unitary matrices $U_0,U_1,U_2$ such that, for every $j\\in\\{0,1,2\\}$, the family $\\{U_tv_j:0\\le t<3\\}$ is orthonormal.",
+          "title": "Three vectors in complex dimension three refute Narasimhachar–Gour Conjecture 2",
+          "value": "Conjecture 2 of arXiv:1409.7740 (versions 1 and 2) is the earlier vector form of the conjecture. It was also posed by Narasimhachar on Mathematics Stack Exchange (question 896675). This example shows it fails already for three vectors in $\\mathbb C^3$.\n\nIf such unitaries existed, the column matrices $M_j$ of the families $\\{U_tv_j\\}$ would be unitary. The Gram residual argument then gives a contradiction. The note also says that Property S2.6 of version 3, with its rank-dimensional ground-space vectors, fails for the rank-two matrix $C$. This statement reduces to the $g=2$ case of c3, and it is not separately formalized here."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C^3$（标准 Hermite 内积）中取 $v_0=e_0$，$v_1=e_1$，$v_2=(-ie_0+e_1)/\\sqrt2$。则不存在三个 $3\\times3$ 酉矩阵 $U_0,U_1,U_2$，使得对每个 $j\\in\\{0,1,2\\}$，族 $\\{U_tv_j:0\\le t<3\\}$ 都是标准正交的。",
+          "title": "复三维中的三个向量反驳 Narasimhachar–Gour 猜想 2",
+          "value": "arXiv:1409.7740（v1 与 v2）的猜想 2 是该猜想较早的向量形式，Narasimhachar 也曾在 Mathematics Stack Exchange（问题 896675）上提出。本例说明它在 $\\mathbb C^3$ 中仅三个向量时就已不成立。\n\n若这样的酉矩阵存在，则各族 $\\{U_tv_j\\}$ 的列矩阵 $M_j$ 将是酉矩阵，再由 Gram 残差论证得出矛盾。文中还指出第 3 版的性质 S2.6（其基态空间向量维数等于秩）对秩为二的矩阵 $C$ 不成立；这一陈述归结为 c3 的 $g=2$ 情形，此处未单独形式化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 320–323, 329–331",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It refutes Conjecture 2 of Narasimhachar–Gour (arXiv:1409.7740 v1 and v2, Supplementary Sec. II F). It uses the three-vector projection mechanism of Musat–Rørdam (Proposition 3.2 and Example 3.4), which Maestro (2026) also uses.",
+        "revision": "1649a4379ede813e3ccb7e527e0a2a1a9221fedf",
+        "sha256": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c"
+      },
+      "state": "preparing",
+      "target_digest": "0854fb317650f4d3c9d5250c14a45b81194db2b4e02b7a59280d7433a70dfa1e"
+    }
+  }
 }
