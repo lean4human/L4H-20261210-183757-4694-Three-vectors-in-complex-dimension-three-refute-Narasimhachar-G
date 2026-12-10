@@ -24,6 +24,30 @@
           "value": "arXiv:1409.7740（v1 与 v2）的猜想 2 是该猜想较早的向量形式，Narasimhachar 也曾在 Mathematics Stack Exchange（问题 896675）上提出。本例说明它在 $\\mathbb C^3$ 中仅三个向量时就已不成立。\n\n若这样的酉矩阵存在，则各族 $\\{U_tv_j\\}$ 的列矩阵 $M_j$ 将是酉矩阵，再由 Gram 残差论证得出矛盾。文中还指出第 3 版的性质 S2.6（其基态空间向量维数等于秩）对秩为二的矩阵 $C$ 不成立；这一陈述归结为 c3 的 $g=2$ 情形，此处未单独形式化。"
         }
       },
+      "review": {
+        "boundary_cases": "Three vectors in dimension three — the minimal instance claimed.",
+        "correspondence": {
+          "conclusion": "No three unitaries on $\\mathbb C^3$ make $\\{U_tv_j:0\\le t<3\\}$ orthonormal for each $j$; this is the counterexample refuting Conjecture 2 of arXiv:1409.7740v1/v2. The Property S2.6 clause reduces (per the proof) to representing $C$ as normalized traces of $2\\times2$ unitaries, i.e. the $g=2$ case of the unitary-moment obstruction c3; the manuscript does not restate Property S2.6, so only the three-vector refutation is encoded.",
+          "correspondence": "`ngVecs` gives exactly v0 = e0, v1 = e1, v2 = (−i/√2, 1/√2, 0), and the proposition ¬∃ three unitaries U_t with star(U_t v_j) ⬝ᵥ (U_{t'} v_j) = δ_{tt'} for all j,t,t' is precisely the nonexistence derived in the proof of Corollary cor:vectors. It is a genuine obstruction (true by the odd-dimension trace-zero projection argument, not by an encoding accident), and the omitted Property S2.6 clause lacks a source definition and is mathematically covered by c3.",
+          "definitions": "The vectors $v_0=e_0$, $v_1=e_1$, $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$ (from the proof). Orthonormality w.r.t. the standard Hermitian inner product.",
+          "hypotheses": "None (concrete counterexample).",
+          "reviewer": "site-review-on8IvPwwJQtZY1s0G4SZRG7MrvS7swmrGD248-l2BmY",
+          "scope": "Original curated target direct-246448e6ed2555c4792093fd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $v_0=e_0$, $v_1=e_1$ and $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$, with the standard Hermitian inner product. There do not exist three $3\\times3$ unitary matrices $U_0,U_1,U_2$ such that, for every $j\\in\\{0,1,2\\}$, the family $\\{U_tv_j:0\\le t<3\\}$ is orthonormal."
+        },
+        "dependencies": "Musat–Rørdam projection-trace mechanism (Proposition 3.2, Example 3.4); Gram residual argument.",
+        "domains": "$U_0,U_1,U_2$ complex $3\\times3$ unitary matrices; $j,t,t'\\in\\{0,1,2\\}$.",
+        "evidence": {
+          "audit_sha256": "6436d0e3dad160fbae70aa1811e6ec9731e46c9d8745854ffe21fc91c1ce8b85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21a0218a8fcc373c9b848d1b1078111b6a1f9fa454c0ca05c86ab271c01702e3"
+        },
+        "nonvacuity": "Concrete nonexistence statement about explicit vectors; unitaries exist, so the claim is a genuine obstruction (it would fail for e.g. orthonormal $v_j$).",
+        "preparer": "site-publication-1649a4379ede813e3ccb7e527e0a2a1a9221fedf",
+        "reviewer": "site-review-on8IvPwwJQtZY1s0G4SZRG7MrvS7swmrGD248-l2BmY",
+        "source_sha256": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c",
+        "target_digest": "0854fb317650f4d3c9d5250c14a45b81194db2b4e02b7a59280d7433a70dfa1e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "1649a4379ede813e3ccb7e527e0a2a1a9221fedf",
         "sha256": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0854fb317650f4d3c9d5250c14a45b81194db2b4e02b7a59280d7433a70dfa1e"
     }
   }
