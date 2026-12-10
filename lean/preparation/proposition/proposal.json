@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $v_0=e_0$, $v_1=e_1$ and $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$, with the standard Hermitian inner product. There do not exist three $3\\times3$ unitary matrices $U_0,U_1,U_2$ such that, for every $j\\in\\{0,1,2\\}$, the family $\\{U_tv_j:0\\le t<3\\}$ is orthonormal.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Matrix\n\n/-- The three vectors of the proof of Corollary (cor:vectors) in `ℂ³`:\n`v_0 = e_0`, `v_1 = e_1`, `v_2 = (-i e_0 + e_1)/√2`. -/\nnoncomputable def ngVecs : Fin 3 → (Fin 3 → ℂ) :=\n  ![![1, 0, 0], ![0, 1, 0],\n    ![-Complex.I / (Real.sqrt 2 : ℂ), 1 / (Real.sqrt 2 : ℂ), 0]]\n\n/-- Corollary (cor:vectors), three-vector refutation of Conjecture 2 of\narXiv:1409.7740v1/v2: there are no three unitaries `U_0, U_1, U_2` on `ℂ³` such that,\nfor each `j`, the vectors `{U_t v_j : 0 ≤ t < 3}` are orthonormal. -/\ndef wishpool_target_prop : Prop :=\n  ¬ ∃ U : Fin 3 → Matrix (Fin 3) (Fin 3) ℂ,\n      (∀ t, U t ∈ Matrix.unitaryGroup (Fin 3) ℂ) ∧\n      ∀ (j t t' : Fin 3),\n        star (U t *ᵥ ngVecs j) ⬝ᵥ (U t' *ᵥ ngVecs j) = if t = t' then 1 else 0\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-1649a4379ede813e3ccb7e527e0a2a1a9221fedf",
+  "reading": {
+    "en": {
+      "contribution": "If such unitaries existed, the column matrices $M_j$ of the families $\\{U_tv_j\\}$ would be unitary. The Gram residual argument then gives a contradiction. The note also says that Property S2.6 of version 3, with its rank-dimensional ground-space vectors, fails for the rank-two matrix $C$. This statement reduces to the $g=2$ case of c3, and it is not separately formalized here.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. It refutes Conjecture 2 of Narasimhachar–Gour (arXiv:1409.7740 v1 and v2, Supplementary Sec. II F). It uses the three-vector projection mechanism of Musat–Rørdam (Proposition 3.2 and Example 3.4), which Maestro (2026) also uses.",
+      "motivation": "Conjecture 2 of arXiv:1409.7740 (versions 1 and 2) is the earlier vector form of the conjecture. It was also posed by Narasimhachar on Mathematics Stack Exchange (question 896675). This example shows it fails already for three vectors in $\\mathbb C^3$.",
+      "statement": "Let $v_0=e_0$, $v_1=e_1$ and $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$, with the standard Hermitian inner product. There do not exist three $3\\times3$ unitary matrices $U_0,U_1,U_2$ such that, for every $j\\in\\{0,1,2\\}$, the family $\\{U_tv_j:0\\le t<3\\}$ is orthonormal.",
+      "title": "Three vectors in complex dimension three refute Narasimhachar–Gour Conjecture 2"
+    },
+    "zh": {
+      "contribution": "若这样的酉矩阵存在，则各族 $\\{U_tv_j\\}$ 的列矩阵 $M_j$ 将是酉矩阵，再由 Gram 残差论证得出矛盾。文中还指出第 3 版的性质 S2.6（其基态空间向量维数等于秩）对秩为二的矩阵 $C$ 不成立；这一陈述归结为 c3 的 $g=2$ 情形，此处未单独形式化。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。它反驳了 Narasimhachar–Gour（arXiv:1409.7740 v1 与 v2，补充材料 II F 节）的猜想 2。证明使用了 Musat–Rørdam 的三向量投影机制（命题 3.2 与例 3.4），Maestro (2026) 也使用了该机制。",
+      "motivation": "arXiv:1409.7740（v1 与 v2）的猜想 2 是该猜想较早的向量形式，Narasimhachar 也曾在 Mathematics Stack Exchange（问题 896675）上提出。本例说明它在 $\\mathbb C^3$ 中仅三个向量时就已不成立。",
+      "statement": "在 $\\mathbb C^3$（标准 Hermite 内积）中取 $v_0=e_0$，$v_1=e_1$，$v_2=(-ie_0+e_1)/\\sqrt2$。则不存在三个 $3\\times3$ 酉矩阵 $U_0,U_1,U_2$，使得对每个 $j\\in\\{0,1,2\\}$，族 $\\{U_tv_j:0\\le t<3\\}$ 都是标准正交的。",
+      "title": "复三维中的三个向量反驳 Narasimhachar–Gour 猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-183757-4694-Three-vectors-in-complex-dimension-three-refute-Narasimhachar-G",
+  "review_scope": {
+    "boundary_cases": "Three vectors in dimension three — the minimal instance claimed.",
+    "correspondence": {
+      "conclusion": "No three unitaries on $\\mathbb C^3$ make $\\{U_tv_j:0\\le t<3\\}$ orthonormal for each $j$; this is the counterexample refuting Conjecture 2 of arXiv:1409.7740v1/v2. The Property S2.6 clause reduces (per the proof) to representing $C$ as normalized traces of $2\\times2$ unitaries, i.e. the $g=2$ case of the unitary-moment obstruction c3; the manuscript does not restate Property S2.6, so only the three-vector refutation is encoded.",
+      "correspondence": "`ngVecs` gives exactly v0 = e0, v1 = e1, v2 = (−i/√2, 1/√2, 0), and the proposition ¬∃ three unitaries U_t with star(U_t v_j) ⬝ᵥ (U_{t'} v_j) = δ_{tt'} for all j,t,t' is precisely the nonexistence derived in the proof of Corollary cor:vectors. It is a genuine obstruction (true by the odd-dimension trace-zero projection argument, not by an encoding accident), and the omitted Property S2.6 clause lacks a source definition and is mathematically covered by c3.",
+      "definitions": "The vectors $v_0=e_0$, $v_1=e_1$, $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$ (from the proof). Orthonormality w.r.t. the standard Hermitian inner product.",
+      "hypotheses": "None (concrete counterexample).",
+      "reviewer": "site-review-on8IvPwwJQtZY1s0G4SZRG7MrvS7swmrGD248-l2BmY",
+      "scope": "Original curated target direct-246448e6ed2555c4792093fd / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $v_0=e_0$, $v_1=e_1$ and $v_2=(-ie_0+e_1)/\\sqrt2$ in $\\mathbb C^3$, with the standard Hermitian inner product. There do not exist three $3\\times3$ unitary matrices $U_0,U_1,U_2$ such that, for every $j\\in\\{0,1,2\\}$, the family $\\{U_tv_j:0\\le t<3\\}$ is orthonormal."
+    },
+    "dependencies": "Musat–Rørdam projection-trace mechanism (Proposition 3.2, Example 3.4); Gram residual argument.",
+    "domains": "$U_0,U_1,U_2$ complex $3\\times3$ unitary matrices; $j,t,t'\\in\\{0,1,2\\}$.",
+    "nonvacuity": "Concrete nonexistence statement about explicit vectors; unitaries exist, so the claim is a genuine obstruction (it would fail for e.g. orthonormal $v_j$).",
+    "preparer": "site-publication-1649a4379ede813e3ccb7e527e0a2a1a9221fedf",
+    "reviewer": "site-review-on8IvPwwJQtZY1s0G4SZRG7MrvS7swmrGD248-l2BmY",
+    "source_sha256": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c",
+    "target_digest": "0854fb317650f4d3c9d5250c14a45b81194db2b4e02b7a59280d7433a70dfa1e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 320–323, 329–331",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. It refutes Conjecture 2 of Narasimhachar–Gour (arXiv:1409.7740 v1 and v2, Supplementary Sec. II F). It uses the three-vector projection mechanism of Musat–Rørdam (Proposition 3.2 and Example 3.4), which Maestro (2026) also uses.",
+    "revision": "1649a4379ede813e3ccb7e527e0a2a1a9221fedf",
+    "sha256": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c"
+  },
+  "source_digest": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c",
+  "sources": {
+    "README.md": {
+      "sha256": "450ea1448e2ebb2ec696df696c1b9d055339933dfe3a614a950ea4dea872cd8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The three vectors of the proof of Corollary (cor:vectors) in `ℂ³`:\n`v_0 = e_0`, `v_1 = e_1`, `v_2 = (-i e_0 + e_1)/√2`. -/\nnoncomputable def ngVecs : Fin 3 → (Fin 3 → ℂ) :=\n  ![![1, 0, 0], ![0, 1, 0],\n    ![-Complex.I / (Real.sqrt 2 : ℂ), 1 / (Real.sqrt 2 : ℂ), 0]]\n\n/-- Corollary (cor:vectors), three-vector refutation of Conjecture 2 of\narXiv:1409.7740v1/v2: there are no three unitaries `U_0, U_1, U_2` on `ℂ³` such that,\nfor each `j`, the vectors `{U_t v_j : 0 ≤ t < 3}` are orthonormal. -/\ndef wishpool_target_prop : Prop :=\n  ¬ ∃ U : Fin 3 → Matrix (Fin 3) (Fin 3) ℂ,\n      (∀ t, U t ∈ Matrix.unitaryGroup (Fin 3) ℂ) ∧\n      ∀ (j t t' : Fin 3),\n        star (U t *ᵥ ngVecs j) ⬝ᵥ (U t' *ᵥ ngVecs j) = if t = t' then 1 else 0\n",
+    "state": "preparing",
+    "target_digest": "0854fb317650f4d3c9d5250c14a45b81194db2b4e02b7a59280d7433a70dfa1e"
+  },
+  "target_id": "proposition"
+}
